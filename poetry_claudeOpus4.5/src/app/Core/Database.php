@@ -9,14 +9,11 @@ use PDOException;
  */
 class Database
 {
-    private static ? PDO $instance = null;
+    private static ?PDO $instance = null;
     private static array $config = [];
-    
-    /**
-     * Приватний конструктор (Singleton)
-     */
+
     private function __construct() {}
-    
+
     /**
      * Ініціалізація конфігурації БД
      */
@@ -24,7 +21,7 @@ class Database
     {
         self::$config = $config;
     }
-    
+
     /**
      * Отримання екземпляру PDO
      */
@@ -38,7 +35,7 @@ class Database
                     self::$config['database'],
                     self::$config['charset']
                 );
-                
+
                 self::$instance = new PDO(
                     $dsn,
                     self::$config['username'],
@@ -46,13 +43,14 @@ class Database
                     self::$config['options']
                 );
             } catch (PDOException $e) {
+                // Для дебагу можна вивести повідомлення або логувати
                 die('Помилка підключення до бази даних: ' . $e->getMessage());
             }
         }
-        
+
         return self::$instance;
     }
-    
+
     /**
      * Виконання запиту з параметрами
      */
@@ -62,7 +60,7 @@ class Database
         $stmt->execute($params);
         return $stmt;
     }
-    
+
     /**
      * Отримання останнього вставленого ID
      */

@@ -7,7 +7,7 @@ namespace App\Core;
 abstract class Controller
 {
     protected array $data = [];
-    
+
     /**
      * Рендеринг представлення
      */
@@ -15,19 +15,19 @@ abstract class Controller
     {
         $this->data = array_merge($this->data, $data);
         extract($this->data);
-        
-        $viewPath = __DIR__ . '/../Views/' . $view .  '.php';
+
+        $viewPath = __DIR__ . '/../Views/' . $view . '.php';
         $layoutPath = __DIR__ . '/../Views/layouts/' . $layout . '.php';
-        
+
         if (! file_exists($viewPath)) {
-            die("Представлення не знайдено: $view");
+            die("Представлення не знайдено: $viewPath");
         }
-        
+
         // Буферизація контенту
         ob_start();
         require $viewPath;
         $content = ob_get_clean();
-        
+
         // Рендеринг з layout
         if (file_exists($layoutPath)) {
             require $layoutPath;
@@ -35,7 +35,7 @@ abstract class Controller
             echo $content;
         }
     }
-    
+
     /**
      * Редирект на URL
      */
@@ -44,7 +44,7 @@ abstract class Controller
         header('Location: ' . $url);
         exit;
     }
-    
+
     /**
      * Отримання POST-даних
      */
@@ -55,7 +55,7 @@ abstract class Controller
         }
         return $_POST[$key] ?? $default;
     }
-    
+
     /**
      * Отримання GET-даних
      */
@@ -66,7 +66,7 @@ abstract class Controller
         }
         return $_GET[$key] ?? $default;
     }
-    
+
     /**
      * Перевірка методу запиту
      */
@@ -74,7 +74,7 @@ abstract class Controller
     {
         return $_SERVER['REQUEST_METHOD'] === 'POST';
     }
-    
+
     /**
      * Відображення помилки 404
      */
